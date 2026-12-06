@@ -133,6 +133,15 @@ python -m mypy --ignore-missing-imports --no-strict-optional .
   that installs `-e ".[dev]"` and runs the same arguments as
   `.pre-commit-config.yaml`. A tool that is declared but not wired into CI is
   either added to that job or dropped from the extra — no third option.
+- **The wheel ships only the `faker_observability` package and its
+  `.dist-info`.** `[tool.setuptools.packages.find]` names the package
+  (`include = ["faker_observability", "faker_observability.*"]`): a bare
+  `where = ["."]` also installs `tests/` as a top-level package in
+  site-packages, where it overwrites the files of any other provider installed
+  alongside. The `package` job in `tests.yml` builds the distributions, runs
+  `twine check`, and fails if the wheel holds anything else. The license is a
+  PEP 639 expression (`license = "MIT"` plus `license-files`), so no
+  `License ::` classifier.
 
 ## Publishing a release
 
