@@ -150,6 +150,10 @@ timestamp moves. `log_line()` rendered from the same record is byte-identical.
   coverage requirement. The equivalent obligation here is per-format and
   per-language coverage: every value in `_LOG_FORMATS` and every key in
   `EXCEPTION_TYPES` must be exercised by a test.
+- The README is tested too: `tests/test_readme.py` runs every `python` block
+  on its own (so each one needs its own imports) and checks that every method
+  in the "Available Methods" tables exists. Update the README in the same PR as
+  any public-method change.
 
 ## Provenance and licensing for external catalogues
 

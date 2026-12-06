@@ -26,7 +26,7 @@ faker_observability/
 ├── types.py                  # TypedDict shapes (ServiceData, Span, LogRecord, ...)
 ├── constants.py              # flat tuples + weighted OrderedDicts + frame/message pools
 └── service_correlations.py   # SERVICE_CORRELATIONS: 20-service topology catalog (DAG)
-tests/                        # pytest suites (provider, catalog, trace, logs, scenario+seeding)
+tests/                        # pytest suites (provider, catalog, trace, logs, scenario+seeding, readme)
 showcase.py                   # runnable demo of every feature
 ```
 
@@ -129,6 +129,10 @@ python -m ruff format --check .
 python -m mypy --ignore-missing-imports --no-strict-optional .
 ```
 
+- **The README's examples are executable.** `tests/test_readme.py` runs
+  every fenced `python` block on its own, so each block carries its own
+  imports, and checks that every method the "Available Methods" tables name
+  exists. Change a public method and the README changes with it.
 - **CI runs every tool the `dev` extra declares.** `tests.yml` has a lint job
   that installs `-e ".[dev]"` and runs the same arguments as
   `.pre-commit-config.yaml`. A tool that is declared but not wired into CI is
