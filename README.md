@@ -64,6 +64,11 @@ Guaranteed invariants (all enforced by tests):
 Everything runs off Faker's seeded RNG — no global `random`, no `uuid4()`:
 
 ```python
+from datetime import datetime, timezone
+
+from faker import Faker
+from faker_observability import ObservabilityProvider
+
 fake = Faker()
 fake.add_provider(ObservabilityProvider)
 fake.seed_instance(1234)
