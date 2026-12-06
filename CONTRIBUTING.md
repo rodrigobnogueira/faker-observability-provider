@@ -41,6 +41,12 @@ python -m ruff format --check .
 python -m mypy --ignore-missing-imports --no-strict-optional .
 ```
 
+The workflow's `package` job also builds the sdist and wheel, runs `twine
+check`, and fails if the wheel holds anything besides the `faker_observability`
+package and its metadata. Keep `[tool.setuptools.packages.find]` limited to
+`faker_observability`: a test or script directory that lands in the wheel is
+installed as a top-level package and clobbers other providers' files.
+
 `python showcase.py` runs every feature end to end and is a quick way to eyeball
 output after a change.
 
